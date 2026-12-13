@@ -1,0 +1,53 @@
+﻿<ContentPage x:Class="krom.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Label
+                Text="KRO-M Audio"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" 
+
+                />
+
+            <Label
+                Text="Entrez l'URL de la vidéo YouTube"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2"
+                HorizontalTextAlignment="Center" />
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <Entry
+                    Grid.Column="0" 
+                    x:Name="UrlEntry"
+                    Placeholder=""
+                    />
+
+                <Button
+                    Grid.Column="1"
+                    x:Name="TestBtn"
+                    Text="Download"
+                    Clicked="DownloadBtn"
+                    HorizontalOptions="Fill"/>
+              
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="10">
+                <CheckBox 
+                    Grid.Column="0"
+                    x:Name="CheckBox"
+                    HorizontalOptions="Start"
+                    />
+                <Label
+                    Grid.Column="1"
+                    x:Name="StreamLabel"
+                    Text="Stream mode"
+                    HorizontalOptions="Start"
+                    Margin="50"
+                    />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
