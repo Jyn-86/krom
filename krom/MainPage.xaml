@@ -12,7 +12,7 @@
                 />
 
             <Label
-                Text="Entrez l'URL de la vidéo YouTube"
+                Text="Entrez un titre pour rechercher. . ."
                 Style="{StaticResource SubHeadline}"
                 SemanticProperties.HeadingLevel="Level2"
                 HorizontalTextAlignment="Center" />
@@ -27,26 +27,33 @@
                 <Button
                     Grid.Column="1"
                     x:Name="TestBtn"
-                    Text="Download"
+                    Text="Search"
                     Clicked="DownloadBtn"
                     HorizontalOptions="Fill"/>
-              
-            </Grid>
 
-            <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="10">
-                <CheckBox 
-                    Grid.Column="0"
-                    x:Name="CheckBox"
-                    HorizontalOptions="Start"
-                    />
-                <Label
-                    Grid.Column="1"
-                    x:Name="StreamLabel"
-                    Text="Stream mode"
-                    HorizontalOptions="Start"
-                    Margin="50"
-                    />
             </Grid>
+            <CollectionView x:Name="ResultsList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Le design d'UNE seule ligne -->
+                        <Border Padding="12" Margin="0,5" BackgroundColor="#1E1B2E">
+                            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10">
+
+                                <!-- Infos à gauche -->
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Titre}" TextColor="White" FontAttributes="Bold" />
+                                    <Label Text="{Binding Auteur}" TextColor="Gray" FontSize="12" />
+                                </VerticalStackLayout>
+
+                                <!-- Tes deux boutons à droite -->
+                                <Button Grid.Column="1" Text="Read" />
+                                <Button Grid.Column="2" Text="Add" />
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
 

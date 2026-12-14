@@ -2,14 +2,28 @@
 using System.Collections.Generic;
 using System.Text;
 using YoutubeExplode;
+using YoutubeExplode.Common;
 using YoutubeExplode.Search;
 using YoutubeExplode.Videos.Streams;
 
 namespace krom
 {
+    public class VideoItem
+    {
+        public string Title { get; set; }
+        public string Author { get; set; }
+        public string VideoId { get; set; }
+
+    }
+    public class VideoInfo
+    {
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public TimeSpan? Duration { get; set; }
+    }
+
     internal class Downloader 
     {
-        string title, author, video;
         public YoutubeClient youtubeClient = new YoutubeClient();
 
         public async Task DownloadAudioAsync(string url, string filePath) // Mis en Task car le téléchargement est une opération asynchrone
@@ -29,23 +43,33 @@ namespace krom
             }
         }
 
-        public async Task SearchVideoAsync(string query)
+
+        public async Task<List<VideoInfo>> SearchVideoAsync(string query)
         {
+            var videoList = new List<VideoInfo>();
             try
             {
-                await foreach(var result in this.youtubeClient.Search.GetVideosAsync(query))
+                
+                var videos = await this.youtubeClient.Search.GetVideosAsync(query).CollectAsync(10);
+                foreach (var result in videos)
                 {
-                    var id = result.Id;
-                    var title = result.Title;
-                    var duration = result.Duration;
+                    videoList.Add(new VideoInfo
+                    {
+                        Id = result.Id,
+                        Title = result.Title,
+                        Duration = result.Duration
+                    });
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Une erreur est survenue :< ", ex);
             }
-         }
 
+            return videoList;
+        }
 
+        
+        
     }
 }

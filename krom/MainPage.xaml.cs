@@ -1,13 +1,19 @@
-﻿using YoutubeExplode;
+﻿using System.Collections.ObjectModel;
+using YoutubeExplode;
 
 namespace krom
 {
     public partial class MainPage : ContentPage
     {
+        // La liste qui pilote l'affichage (une liste d'affichage "auto" dynamique)
+        public ObservableCollection<VideoItem> Resultats { get; set; } = new();
 
         public MainPage()
         {
             InitializeComponent();
+
+            // On branche la liste C# au composant XAML
+            this.ResultsList.ItemsSource = this.Resultats;
         }
 
         private async void DownloadBtn(object sender, EventArgs e)
@@ -17,6 +23,7 @@ namespace krom
 
             // instancier la classe YoutubeClient
             var youtubeClient = new YoutubeClient();
+
 
             // Pour plus tard Downloader <- EntryUI <- user_input 
             //var youtubeUrl = "https://youtu.be/TpmoOmUWMQA?si=ce4Va8718UuvPHpd"; // Example YouTube URL
