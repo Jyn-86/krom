@@ -28,7 +28,7 @@
                     Grid.Column="1"
                     x:Name="TestBtn"
                     Text="Search"
-                    Clicked="DownloadBtn"
+                    Clicked="BtnSearch_Click"
                     HorizontalOptions="Fill"/>
 
             </Grid>

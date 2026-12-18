@@ -44,7 +44,7 @@ namespace krom
         }
 
 
-        public async Task<List<VideoInfo>> SearchVideoAsync(string query)
+        public async Task <List<VideoInfo>> SearchVideoAsync(string query)
         {
             var videoList = new List<VideoInfo>();
             try

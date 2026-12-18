@@ -14,6 +14,7 @@ namespace krom
 
             // On branche la liste C# au composant XAML
             this.ResultsList.ItemsSource = this.Resultats;
+            
         }
 
         private async void DownloadBtn(object sender, EventArgs e)
@@ -51,6 +52,20 @@ namespace krom
             catch (Exception ex)
             {
                 await DisplayAlertAsync("Error", $"Impossible d'obtenir les informations nécessaires, vérifier le lien: {ex.Message}", "OK");
+            }
+        }
+
+        private async void BtnSearch_Click(object sender, EventArgs e) 
+        {
+            try
+            {
+                var downloaderClient = new Downloader();
+
+                await downloaderClient.SearchVideoAsync(this.UrlEntry.Text);
+            }
+            catch (Exception ex) 
+            {
+                await DisplayAlertAsync("Error", $"Impossible de faire la recherche : {ex}", "OK");
             }
         }
     }
